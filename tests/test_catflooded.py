@@ -233,11 +233,24 @@ class TestCLIEndToEnd(unittest.TestCase):
         res = run_cli(
             "launch-kit", ".",
             "--url", "https://github.com/AussieIce/Catflooded",
-            "--campaign", "v1-0-1",
+            "--campaign", "v1-0-2",
             "--offline",
         )
         self.assertEqual(res.returncode, 0)
         self.assertIn("Catflooded Launch Kit", res.stdout)
+
+    def test_benchmark_script_runs_cleanly(self):
+        res = subprocess.run(
+            [sys.executable, str(REPO_ROOT / "benchmarks" / "run_bench.py"), "--iterations", "2", "--json"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            universal_newlines=True,
+            cwd=str(REPO_ROOT),
+        )
+        self.assertEqual(res.returncode, 0, res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["slop_classifier"]["precision_pct"], 100.0)
+        self.assertEqual(data["slop_classifier"]["recall_pct"], 100.0)
 
 
 if __name__ == "__main__":

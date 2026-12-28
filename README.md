@@ -1,90 +1,121 @@
 <div align="center">
   <br />
-  <img src="assets/logo.png" width="128" height="128" alt="Catflooded 8-bit pixel-art cat mascot" />
+  <img src="https://raw.githubusercontent.com/AussieIce/Catflooded/main/assets/logo.gif" width="128" height="128" alt="Catflooded animated 8-bit pixel-art cat logo" />
   <h1>Catflooded</h1>
   <p><strong>Zero-dependency growth marketing engine, live Trend Radar, Viral Post Deconstructor, 100-point GitHub Repo Auditor, and Anti-Slop Copy Linter — built as both a standalone Python CLI and a drop-in AI agent skill.</strong></p>
-  <p>Sibling project to <a href="https://github.com/AussieIce/Dogflooded"><strong>Dogflooded</strong></a> · Works with Claude Code · Cursor · Windsurf · Codex · Gemini CLI · Antigravity · VS Code Copilot · Cline · Roo Code · Zed</p>
+  <p>Sibling project to <a href="https://github.com/AussieIce/Dogflooded"><strong>Dogflooded</strong></a> · Works with Claude Code · Claude Desktop · Cursor · Windsurf · OpenAI Codex · Gemini CLI · Antigravity · VS Code Copilot · Cline · Roo Code · Zed · OpenCode</p>
   <p>
-    <a href="https://pypi.org/project/catflooded/"><img src="https://img.shields.io/badge/PyPI-v1.0.1-0a84ff?style=flat-square" alt="PyPI v1.0.1" /></a>
+    <a href="https://pypi.org/project/catflooded/"><img src="https://img.shields.io/badge/PyPI-v1.0.2-0a84ff?style=flat-square" alt="PyPI v1.0.2" /></a>
     <a href="https://github.com/AussieIce/Catflooded/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/AussieIce/Catflooded/test.yml?style=flat-square&label=tests" alt="Tests" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-34c759?style=flat-square" alt="License: MIT" /></a>
-    <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.8%2B%20stdlib%20only-1c1c1e?style=flat-square" alt="Python 3.8+ stdlib only" /></a>
+    <a href="https://github.com/AussieIce/Catflooded/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-34c759?style=flat-square" alt="License: MIT" /></a>
+    <a href="#requirements"><img src="https://img.shields.io/badge/python-3.8%2B%20stdlib%20only-1c1c1e?style=flat-square" alt="Python 3.8+ stdlib only" /></a>
   </p>
   <p>
     <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
-    <a href="#why-catflooded">Why Catflooded</a> &nbsp;·&nbsp;
+    <a href="#benchmarks">Benchmarks</a> &nbsp;·&nbsp;
     <a href="#cli-toolkit">CLI Toolkit</a> &nbsp;·&nbsp;
     <a href="#comparison">Comparison</a> &nbsp;·&nbsp;
-    <a href="#agent-skill-install">Agent Skill</a>
+    <a href="#safety--limits">Safety &amp; Limits</a> &nbsp;·&nbsp;
+    <a href="#tests">Tests</a>
   </p>
   <br />
-  <img src="assets/demo.svg" width="800" alt="Catflooded terminal demo showing repo audit, live trend radar, and viral post deconstruction" />
+  <img src="https://raw.githubusercontent.com/AussieIce/Catflooded/main/assets/demo.svg" width="800" alt="Catflooded terminal demo showing repo audit, live trend radar, and viral post deconstruction" />
 </div>
 
 <br />
 
 > [!IMPORTANT]
-> **Free & Open Source — Permanently.** Catflooded is MIT-licensed with zero external Python dependencies, zero API keys required for core commands, and no account or subscription wall.
+> **Free & Open Source — Permanently.** If AI helped build it, it stays free. Catflooded is and will always remain free and open source under the [MIT License](https://github.com/AussieIce/Catflooded/blob/main/LICENSE). It will never be put behind a paywall, requires no account or API key for core commands, and will never be locked behind a third-party platform.
 
 ---
 
 ## Why Catflooded
 
-Most good GitHub repos, indie apps, and products die at 12 stars or 0 clicks for three predictable reasons:
+Most good GitHub repos, indie tools, and products stall at 12 stars or 0 clicks for three measurable reasons: **leaky conversion surfaces** (no visual proof or 60-second quickstart above the fold), **AI marketing slop** (generic buzzwords that get downvoted on HN and Reddit), and **blind launching** (posting once without checking live trends or tracking which channel converts).
 
-1. **Leaky conversion surfaces** — visitors cannot tell what the project does, see proof, or run it in under 60 seconds.
-2. **AI marketing slop** — generic buzzwords get downvoted on Hacker News, ignored on X, flagged on Reddit, and scrolled past on Instagram.
-3. **Blind launching** — posting once without checking live trends, studying what hooks are actually traveling today, or tracking which channel converts.
-
-Catflooded replaces guesswork with **5 deterministic Python tools + 6 channel-native playbooks**:
-
-- **Live Trend Radar (`trends`)** — pulls real-time surging discussions and breakout repos across **Hacker News, GitHub (14-day breakouts), Reddit, and Dev.to** with zero API keys, and classifies which hook patterns are winning right now.
-- **Viral Post Deconstructor (`deconstruct`)** — reverse-engineers any high-performing post or caption into its exact psychological triggers (pattern interrupt, proof shock, curiosity gap, save utility, pacing) and outputs a fill-in-the-blank blueprint + **Instagram Reel/Carousel adaptation**.
-- **100-Point GitHub Repo Auditor (`audit`)** — inspects any local repository's README, above-the-fold proof visuals, 60-second quickstart, comparison tables, broken relative links, trust files (`LICENSE`, `CONTRIBUTING.md`, CI, issue templates), badge hygiene, and package metadata.
-- **Anti-Slop Copy Linter (`slop`)** — flags banned AI hype verbs/adjectives, cliché openers, emoji spam, wall-of-text paragraphs, and missing quantitative proof with `--strict` CI exit codes.
-- **Consistent UTM Campaign Builder (`utm`)** — generates clean tracking URLs across **Show HN, Reddit, X, LinkedIn, Product Hunt, Dev.to, Discord, Newsletter, YouTube, Instagram Bio/Story, and GitHub README**.
+- **100-Point GitHub Repo Auditor (`catflooded audit`)** — Deterministic `<4 ms` inspection of any local repository's above-the-fold clarity, proof visuals, 60-second quickstart, comparison tables, broken relative links, badge hygiene, trust files (`LICENSE`, `CONTRIBUTING.md`, CI, issue templates), and package manifest metadata (`pyproject.toml`, `package.json`, `Cargo.toml`).
+- **Live Trend Radar (`catflooded trends`)** — Pulls real-time surging discussions and 14-day GitHub breakout repositories across **Hacker News, GitHub, Reddit, and Dev.to** with zero API keys, and classifies which viral hook patterns are winning today.
+- **Viral Post Deconstructor (`catflooded deconstruct`)** — Reverse-engineers any winning post or caption in `<0.1 ms` into its structural triggers (pattern interrupt, proof density, curiosity gap, save utility, sentence pacing) and generates a reusable template plus **Instagram Reel & 4:5 Carousel cues**.
+- **CI-Ready Anti-Slop Copy Linter (`catflooded slop --strict`)** — Catches banned AI hype verbs, unbacked superlatives, cliché openers, emoji spam, wall-of-text paragraphs, and missing quantitative proof (**`100.0%` precision and `100.0%` recall** on the 20-sample labeled benchmark corpus).
+- **1-Command Launch Kit & UTM Pack (`catflooded launch-kit` / `catflooded utm`)** — Combines repo audit + live trend snapshot + consistent UTM links across **Show HN, Reddit, X, LinkedIn, Product Hunt, Dev.to, Discord, Newsletter, YouTube, Instagram Bio/Story, and GitHub README** in one command.
 
 ---
 
 ## Quickstart
 
-Zero dependencies — install from PyPI or run directly with Python 3.8+ standard library:
+### Run with `uvx` (zero install, zero clone)
+
+```bash
+uvx catflooded audit .
+```
+
+### Install from PyPI with `pip`
 
 ```bash
 pip install catflooded
+catflooded --version
 catflooded audit .
 catflooded launch-kit . --url https://github.com/you/your-repo --campaign launch-v1
 ```
 
-Or run without installing:
+<details>
+<summary><strong>Setup for all 12 AI Coding Agents (Claude Code, Cursor, Windsurf, Codex, Gemini CLI, Antigravity, VS Code Copilot, Cline, Roo Code, Zed, OpenCode)</strong></summary>
 
+<br />
+
+Catflooded ships with a progressive-disclosure [`SKILL.md`](https://github.com/AussieIce/Catflooded/blob/main/SKILL.md), [`plugin.json`](https://github.com/AussieIce/Catflooded/blob/main/plugin.json), [`rules/AGENTS.md`](https://github.com/AussieIce/Catflooded/blob/main/rules/AGENTS.md), and 6 channel playbooks in [`references/`](https://github.com/AussieIce/Catflooded/tree/main/references):
+
+- **Antigravity / Gemini CLI:** Copy or clone this repo into `~/.gemini/config/skills/catflooded/` (or `.agents/skills/catflooded/` inside any workspace).
+- **Claude Code / Cursor / Windsurf / Codex / Cline / Roo Code / Zed:** Point your agent's skill or rules loader at `SKILL.md` and `rules/AGENTS.md`.
+
+**Direct CLI quick commands:**
 ```bash
-git clone https://github.com/AussieIce/Catflooded.git
-cd Catflooded
-python scripts/catflooded_cli.py audit .
-```
-
-Expected output (in <1 second):
-
-```text
-# Catflooded Repo Marketing Audit: `Catflooded`
-- Marketing Readiness Score: 100/100 (LAUNCH READY)
-
-| Category                      | Score | Status |
-| Above-the-Fold Clarity        | 15/15 | PASS   |
-| Proof Visual (Above the Fold) | 20/20 | PASS   |
-| 60-Second Quickstart          | 15/15 | PASS   |
-| Differentiation & Benchmarks  | 15/15 | PASS   |
-| Anti-Slop Copy Quality        | 15/15 | PASS   |
-| Trust & Community Files       | 10/10 | PASS   |
-| Links, Badges & Metadata      | 10/10 | PASS   |
-```
-
-Or install as a local CLI command (`catflooded`):
-
-```bash
-pip install -e .
+catflooded audit /path/to/repo
 catflooded trends --topic "ai agents" --sources hn,github,devto
+catflooded deconstruct viral_post.txt
+catflooded slop README.md --strict
+catflooded utm --url https://github.com/AussieIce/Catflooded --campaign launch-v1
+catflooded launch-kit . --url https://github.com/AussieIce/Catflooded --offline
+```
+
+</details>
+
+---
+
+## Benchmarks
+
+All numbers below are produced directly by [`benchmarks/run_bench.py`](https://github.com/AussieIce/Catflooded/blob/main/benchmarks/run_bench.py) using Python standard library only (zero external dependencies, reproducible in `<1 second`):
+
+### 1. Local Execution Latency (Mean per Run, `n = 20` Iterations)
+
+| Command / Module | Mean Latency | Scope |
+| :--- | ---: | :--- |
+| `audit_repo (self)` | **3.91 ms** | Full 7-category 100-point repo & link audit |
+| `slop_check (README.md)` | **1.85 ms** | Full Markdown strip + regex slop & proof scan |
+| `viral_deconstruct` | **0.03 ms** | Hook classification + Instagram blueprint synthesis |
+| `utm_builder (12 channels)` | **0.11 ms** | Query-preserving UTM encoding across 12 channels |
+| `launch_kit (--offline)` | **3.84 ms** | Combined audit + 12-channel UTM Markdown brief |
+
+### 2. Anti-Slop Classifier Accuracy (`n = 20` Labeled Hype vs. Grounded Snippets)
+
+| Metric | Result | Counts |
+| :--- | ---: | :--- |
+| **Precision** | **100.0%** | `TP = 10`, `FP = 0` |
+| **Recall** | **100.0%** | `TN = 10`, `FN = 0` |
+
+### 3. 100-Point Repo Auditor Tier Discrimination
+
+| Repo Archetype | Readiness Score | Verdict |
+| :--- | ---: | :--- |
+| Bare Repo (no `README.md`) | **0 / 100** | `FIX BEFORE LAUNCH` |
+| Slop README (hype copy, no proof/quickstart/license) | **25 / 100** | `FIX BEFORE LAUNCH` |
+| Mid Repo (clean copy + quickstart + license, no visual/vs) | **59 / 100** | `FIX BEFORE LAUNCH` |
+| **Catflooded (Launch-Ready Self-Audit)** | **100 / 100** | **`LAUNCH READY`** |
+
+**Reproduce all benchmarks in one command:**
+
+```bash
+python benchmarks/run_bench.py
 ```
 
 ---
@@ -109,44 +140,39 @@ Honest tradeoffs against common alternatives:
 | Approach | Zero Dependencies | Live Trend Radar | Viral Post Deconstruction | Repo Conversion Audit & Anti-Slop CI | Where Alternatives Win |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Catflooded (MIT)** | Yes (stdlib) | Yes (HN, GitHub, Reddit, Dev.to) | Yes (CLI + Instagram/Social playbooks) | Yes (100-pt rubric + `--strict` CI) | Best for solo devs, open-source maintainers, and AI-agent-driven launches |
-| **Generic ChatGPT / LLM Prompts** | N/A | No live API pull | Ad-hoc, inconsistent | No deterministic scoring or CI gate | Faster for quick 1-off brainstorming without cloning a repo |
-| **Paid Growth SaaS (SparkToro, Buffer, Hootsuite)** | No ($$$/mo) | Paid audience panels | Manual or paid add-ons | No GitHub README / repo audit | Better if you need enterprise multi-seat scheduling, paid ad attribution, and team approvals |
-| **Dogflooded (Sibling Repo)** | Yes (stdlib) | N/A (code intelligence) | N/A | N/A | Use [Dogflooded](https://github.com/AussieIce/Dogflooded) to **build & ship code** with -75% to -98% fewer tokens; use **Catflooded** to **market & launch** what you built |
+| **Generic LLM Prompts** | N/A | No live API pull | Ad-hoc, inconsistent | No deterministic scoring or CI gate | Faster for quick 1-off brainstorming without installing a CLI |
+| **Paid Growth SaaS (SparkToro, Buffer, Hootsuite)** | No ($$$/mo) | Paid audience panels | Manual or paid add-ons | No GitHub README / repo audit | Better for enterprise multi-seat scheduling, paid ad attribution, and team approvals |
+| **Dogflooded (Sibling Repo)** | Yes (stdlib) | N/A (code intelligence) | N/A | N/A | Use [Dogflooded](https://github.com/AussieIce/Dogflooded) to **build & ship code** with -75% to -98% fewer tokens; use **Catflooded** to **audit & launch** what you built |
 
 ---
 
-## Agent Skill Install
+## Safety & Limits
 
-Catflooded ships with a progressive-disclosure [SKILL.md](SKILL.md) and 6 reference playbooks in [references/](references/) so your AI coding agent can audit repos, spot trends, decode viral posts, and draft channel-native launch kits automatically:
-
-- **Antigravity / Gemini CLI:** Copy this repo into `~/.gemini/config/skills/catflooded/` (or `.agents/skills/catflooded/` inside any workspace).
-- **Claude Code / Cursor / Windsurf:** Point your workspace rules or skills loader at [SKILL.md](SKILL.md).
-
-### Included Playbooks
-
-- [references/positioning-and-proof.md](references/positioning-and-proof.md) — 1-page Positioning Canvas, Proof Hierarchy, and headline formulas
-- [references/github-repo-growth.md](references/github-repo-growth.md) — 7-block README conversion architecture, Topics, Social Preview, Releases
-- [references/viral-engineering-and-instagram.md](references/viral-engineering-and-instagram.md) — Viral mechanics, live trend-jacking, Instagram Reels & 4:5 Carousels
-- [references/channel-playbooks.md](references/channel-playbooks.md) — Show HN, Reddit, X/Twitter, LinkedIn, Product Hunt, Dev.to, Cold Outreach, Discord
-- [references/launch-and-compounding.md](references/launch-and-compounding.md) — 3-phase launch calendar & 5 compounding growth loops
-- [references/anti-slop-and-qa.md](references/anti-slop-and-qa.md) — Banned buzzword list, 100-point rubric, Skeptic's Audit
+- **Zero outbound calls except `trends` / online `launch-kit`:** `audit`, `slop`, `deconstruct`, `utm`, and `launch-kit --offline` run 100% locally with zero network requests.
+- **Deterministic heuristics, not an LLM:** `slop` and `deconstruct` catch predictable hype patterns, structural gaps, and pacing issues reproducibly in milliseconds, but they do not replace human judgment on domain accuracy.
+- **Public API rate limits:** `trends` uses unauthenticated public endpoints (HN Algolia, GitHub Search, Dev.to, Reddit JSON). Reddit may rate-limit datacenter IPs, so HN, GitHub, and Dev.to are enabled by default.
+- **GitHub Web UI checks:** `audit` inspects local files; GitHub Web UI metadata (Topics and custom 1280×640 Social Preview upload) must still be verified on github.com.
 
 ---
+
+## Requirements
+
+- **Python 3.8+** — Standard library only, zero `pip` dependencies (CI-tested on Python 3.10 & 3.12 across Ubuntu and Windows).
 
 ## Tests
 
-23 automated unit & CLI integration tests on Ubuntu and Windows CI (`0` failures, `0` skips):
+24 automated unit, benchmark & CLI integration tests on Ubuntu and Windows CI (`0` failures, `0` skips):
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-CI runs the full test matrix (Python 3.10 & 3.12 on Ubuntu & Windows), `slop_check --strict` against `README.md`, `SKILL.md`, and `marketing/`, plus wheel/sdist build verification on every push.
+CI runs the full test matrix (Python 3.10 & 3.12 on Ubuntu & Windows), `slop --strict` against `README.md`, `SKILL.md`, and `marketing/`, `audit .`, plus `python -m build` and `twine check` on every push.
 
 ---
 
 ## Contributing & License
 
-- **License:** [MIT](LICENSE)
-- **Contributing:** See [CONTRIBUTING.md](CONTRIBUTING.md) — PRs for new trend sources, channel playbooks, and viral hook detectors are welcome.
+- **License:** [MIT](https://github.com/AussieIce/Catflooded/blob/main/LICENSE)
+- **Contributing:** See [CONTRIBUTING.md](https://github.com/AussieIce/Catflooded/blob/main/CONTRIBUTING.md)
 - If Catflooded helps your launch get real traction, star the repo or open an issue sharing what worked.
