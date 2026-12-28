@@ -1,14 +1,17 @@
 <div align="center">
   <br />
-  <img src="https://raw.githubusercontent.com/AussieIce/Catflooded/main/assets/logo.gif" width="128" height="128" alt="Catflooded animated 8-bit pixel-art cat logo" />
+  <img src="https://raw.githubusercontent.com/AussieIce/Catflooded/main/assets/logo.png" width="128" height="128" alt="Catflooded 8-bit pixel-art cat logo" />
   <h1>Catflooded</h1>
   <p><strong>Zero-dependency growth marketing engine, live Trend Radar, Viral Post Deconstructor, 100-point GitHub Repo Auditor, and Anti-Slop Copy Linter — built as both a standalone Python CLI and a drop-in AI agent skill.</strong></p>
-  <p>Sibling project to <a href="https://github.com/AussieIce/Dogflooded"><strong>Dogflooded</strong></a> · Works with Claude Code · Claude Desktop · Cursor · Windsurf · OpenAI Codex · Gemini CLI · Antigravity · VS Code Copilot · Cline · Roo Code · Zed · OpenCode</p>
+  <p>Works with Claude Code · Claude Desktop · Cursor · Windsurf · OpenAI Codex · Gemini CLI · Antigravity · VS Code Copilot · Cline · Roo Code · Zed · OpenCode (Grok / DeepSeek / Local)</p>
+  <p>Pairs with <a href="https://github.com/AussieIce/Dogflooded"><strong>Dogflooded</strong></a> — zero-dependency local MCP server that cuts AI coding tokens up to 99% across 25+ languages</p>
   <p>
     <a href="https://pypi.org/project/catflooded/"><img src="https://img.shields.io/badge/PyPI-v1.0.2-0a84ff?style=flat-square" alt="PyPI v1.0.2" /></a>
     <a href="https://github.com/AussieIce/Catflooded/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/AussieIce/Catflooded/test.yml?style=flat-square&label=tests" alt="Tests" /></a>
     <a href="https://github.com/AussieIce/Catflooded/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-34c759?style=flat-square" alt="License: MIT" /></a>
     <a href="#requirements"><img src="https://img.shields.io/badge/python-3.8%2B%20stdlib%20only-1c1c1e?style=flat-square" alt="Python 3.8+ stdlib only" /></a>
+    <a href="#quickstart"><img src="https://img.shields.io/badge/CLI%20%2B%20Skill-zero%20API%20keys-5e5ce6?style=flat-square" alt="CLI and AI Skill" /></a>
+    <a href="https://github.com/AussieIce/Dogflooded"><img src="https://img.shields.io/badge/Companion-Dogflooded-ff9f0a?style=flat-square" alt="Companion: Dogflooded" /></a>
   </p>
   <p>
     <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
@@ -16,10 +19,11 @@
     <a href="#cli-toolkit">CLI Toolkit</a> &nbsp;·&nbsp;
     <a href="#comparison">Comparison</a> &nbsp;·&nbsp;
     <a href="#safety--limits">Safety &amp; Limits</a> &nbsp;·&nbsp;
-    <a href="#tests">Tests</a>
+    <a href="#tests">Tests</a> &nbsp;·&nbsp;
+    <a href="#companion-project-dogflooded">Dogflooded</a>
   </p>
   <br />
-  <img src="https://raw.githubusercontent.com/AussieIce/Catflooded/main/assets/demo.svg" width="800" alt="Catflooded terminal demo showing repo audit, live trend radar, and viral post deconstruction" />
+  <img src="https://raw.githubusercontent.com/AussieIce/Catflooded/main/assets/demo.svg" width="800" alt="Catflooded v1.0.2 Terminal Demo" />
 </div>
 
 <br />
@@ -168,6 +172,24 @@ python -m unittest discover -s tests -v
 ```
 
 CI runs the full test matrix (Python 3.10 & 3.12 on Ubuntu & Windows), `slop --strict` against `README.md`, `SKILL.md`, and `marketing/`, `audit .`, plus `python -m build` and `twine check` on every push.
+
+---
+
+## Companion Project: Dogflooded
+
+Still building your codebase before launch? Pair **Catflooded** with **[Dogflooded](https://github.com/AussieIce/Dogflooded)** — our zero-dependency local MCP server for AI coding agents.
+
+| Stage | Tool | What It Handles |
+| :--- | :--- | :--- |
+| **Build & Ship** | **[Dogflooded](https://github.com/AussieIce/Dogflooded)** | Cut AI coding tokens up to 99%, AST slicing, zero-echo edits, 18 connected-app log filters |
+| **Audit & Launch** | **[Catflooded](https://github.com/AussieIce/Catflooded)** | 100-point GitHub Repo Auditor, Live Trend Radar (HN, GitHub, Reddit, Dev.to), Viral Post Deconstructor & Anti-Slop Copy Linter |
+
+```bash
+# Try Dogflooded in one command (MIT · Python 3.10+ stdlib only · zero config)
+uvx dogflooded
+# or
+pip install dogflooded
+```
 
 ---
 
