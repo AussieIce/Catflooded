@@ -5,8 +5,8 @@
   <p><strong>Zero-dependency growth marketing engine, live Trend Radar, Viral Post Deconstructor, 100-point GitHub Repo Auditor, and Anti-Slop Copy Linter — built as both a standalone Python CLI and a drop-in AI agent skill.</strong></p>
   <p>Sibling project to <a href="https://github.com/AussieIce/Dogflooded"><strong>Dogflooded</strong></a> · Works with Claude Code · Cursor · Windsurf · Codex · Gemini CLI · Antigravity · VS Code Copilot · Cline · Roo Code · Zed</p>
   <p>
+    <a href="https://pypi.org/project/catflooded/"><img src="https://img.shields.io/badge/PyPI-v1.0.1-0a84ff?style=flat-square" alt="PyPI v1.0.1" /></a>
     <a href="https://github.com/AussieIce/Catflooded/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/AussieIce/Catflooded/test.yml?style=flat-square&label=tests" alt="Tests" /></a>
-    <a href="https://github.com/AussieIce/Catflooded/releases"><img src="https://img.shields.io/github/v/release/AussieIce/Catflooded?style=flat-square&color=0a84ff" alt="Latest Release" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-34c759?style=flat-square" alt="License: MIT" /></a>
     <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.8%2B%20stdlib%20only-1c1c1e?style=flat-square" alt="Python 3.8+ stdlib only" /></a>
   </p>
@@ -48,7 +48,15 @@ Catflooded replaces guesswork with **5 deterministic Python tools + 6 channel-na
 
 ## Quickstart
 
-Zero dependencies — works out of the box with Python 3.8+ standard library.
+Zero dependencies — install from PyPI or run directly with Python 3.8+ standard library:
+
+```bash
+pip install catflooded
+catflooded audit .
+catflooded launch-kit . --url https://github.com/you/your-repo --campaign launch-v1
+```
+
+Or run without installing:
 
 ```bash
 git clone https://github.com/AussieIce/Catflooded.git
@@ -90,6 +98,7 @@ catflooded trends --topic "ai agents" --sources hn,github,devto
 | `deconstruct` | Reverse-engineer why a post went viral + Instagram Reel/Carousel cues | `catflooded deconstruct viral_post.txt` |
 | `slop` | Lint README, landing page, or social draft for AI cliches (`--strict` for CI) | `catflooded slop README.md --strict` |
 | `utm` | Build consistent UTM-tagged launch URLs (Markdown, CSV, JSON) | `catflooded utm --url https://github.com/AussieIce/Catflooded --campaign launch-v1` |
+| `launch-kit` | 1-command combined repo audit + live trend radar + UTM launch brief | `catflooded launch-kit . --url https://github.com/AussieIce/Catflooded` |
 
 ---
 
@@ -126,11 +135,13 @@ Catflooded ships with a progressive-disclosure [SKILL.md](SKILL.md) and 6 refere
 
 ## Tests
 
+22 automated unit & CLI integration tests on Ubuntu and Windows CI (`0` failures, `0` skips):
+
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-CI runs the full unit test suite plus `slop_check.py --strict` against `README.md` and `SKILL.md` on every push.
+CI runs the full test matrix (Python 3.8, 3.10, 3.12 on Ubuntu & Windows), `slop_check --strict` against `README.md`, `SKILL.md`, and `marketing/`, plus wheel/sdist build verification on every push.
 
 ---
 

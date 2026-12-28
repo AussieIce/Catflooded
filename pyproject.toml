@@ -4,14 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "catflooded"
-version = "1.0.0"
+version = "1.0.1"
 description = "Zero-dependency growth marketing engine, live Trend Radar, Viral Post Deconstructor, 100-point GitHub Repo Auditor, and Anti-Slop Copy Linter."
 readme = "README.md"
-license = {text = "MIT"}
+license = { file = "LICENSE" }
 requires-python = ">=3.8"
-authors = [
-  {name = "AussieIce"}
-]
+authors = [{ name = "AussieIce" }]
 keywords = [
   "growth-marketing",
   "github-marketing",
@@ -22,7 +20,7 @@ keywords = [
   "anti-slop",
   "agent-skill",
   "developer-tools",
-  "cli"
+  "cli",
 ]
 classifiers = [
   "Development Status :: 5 - Production/Stable",
@@ -30,9 +28,14 @@ classifiers = [
   "Intended Audience :: Developers",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
   "Topic :: Software Development :: Documentation",
-  "Topic :: Internet :: WWW/HTTP"
+  "Topic :: Internet :: WWW/HTTP",
 ]
+dependencies = []
 
 [project.urls]
 Homepage = "https://github.com/AussieIce/Catflooded"
@@ -40,7 +43,8 @@ Repository = "https://github.com/AussieIce/Catflooded"
 Issues = "https://github.com/AussieIce/Catflooded/issues"
 
 [project.scripts]
-catflooded = "scripts.catflooded_cli:main"
+catflooded = "catflooded.cli:main"
+catflooded-cli = "catflooded.cli:main"
 
 [tool.setuptools]
-packages = ["scripts"]
+packages = ["catflooded"]
