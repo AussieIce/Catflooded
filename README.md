@@ -135,13 +135,13 @@ Catflooded ships with a progressive-disclosure [SKILL.md](SKILL.md) and 6 refere
 
 ## Tests
 
-22 automated unit & CLI integration tests on Ubuntu and Windows CI (`0` failures, `0` skips):
+23 automated unit & CLI integration tests on Ubuntu and Windows CI (`0` failures, `0` skips):
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-CI runs the full test matrix (Python 3.8, 3.10, 3.12 on Ubuntu & Windows), `slop_check --strict` against `README.md`, `SKILL.md`, and `marketing/`, plus wheel/sdist build verification on every push.
+CI runs the full test matrix (Python 3.10 & 3.12 on Ubuntu & Windows), `slop_check --strict` against `README.md`, `SKILL.md`, and `marketing/`, plus wheel/sdist build verification on every push.
 
 ---
 
