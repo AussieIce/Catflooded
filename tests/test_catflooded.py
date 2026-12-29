@@ -14,6 +14,7 @@ from catflooded import (
     __version__,
     audit_repo_marketing,
     launch_kit,
+    reel_optimizer,
     slop_check,
     trend_radar,
     utm_builder,
@@ -91,6 +92,78 @@ class TestViralDeconstructor(unittest.TestCase):
         res = viral_deconstructor.deconstruct_post(post)
         self.assertLess(res["virality_score"], 50)
         self.assertGreaterEqual(len(res["missing_levers"]), 3)
+
+
+class TestReelOptimizer(unittest.TestCase):
+    def test_viral_3d_dialogue_reel_scores_100(self):
+        spec = {
+            "product": "Dogflooded",
+            "duration_s": 17.5,
+            "beats": [
+                {"t": 2.4, "camera": "wide", "hud": "5x BURN | 14,500 TOK", "subtitle": "14,500 tokens just to edit ONE line?!"},
+                {"t": 2.5, "camera": "dev_closeup", "hud": "5x BURN | 14,500 TOK", "subtitle": "Every tool turn re-sends my whole chat!"},
+                {"t": 2.5, "camera": "bot_closeup", "hud": "5x BURN | 14,500 TOK", "subtitle": "Plus raw Blender logs flooded 16,000 tokens."},
+                {"t": 2.6, "camera": "terminal", "hud": "-98% FIXED | 305 TOK", "subtitle": "1 command fixes it: uvx dogflooded"},
+                {"t": 2.5, "camera": "bot_closeup", "hud": "-98% FIXED | 305 TOK", "subtitle": "AST slice + sub patch -> 305 tokens!"},
+                {"t": 2.5, "camera": "dev_closeup", "hud": "-98% FIXED | 305 TOK", "subtitle": "18 app filters. Zero dependencies. 100% local."},
+                {"t": 2.5, "camera": "wide", "hud": "-98% FIXED | 305 TOK", "subtitle": "Send this to a dev hitting 429 limits!"},
+            ],
+            "caption": (
+                "14,500 tokens -> 305 tokens (-97.9%) with 1 local command.\n"
+                "Run `uvx dogflooded` across Claude, Gemini, Cursor & Codex (MIT, 0 deps).\n"
+                "Send this to a dev hitting rate limits + comment which model you code with.\n"
+                "#aicoding #opensource #github #devtools"
+            ),
+        }
+        rep = reel_optimizer.score_reel_spec(spec)
+        self.assertEqual(rep["score"], 100, f"Expected 100, got: {rep}")
+        self.assertEqual(rep["verdict"], "VIRAL READY")
+
+    def test_penalizes_long_mixed_product_slideshow_with_hashtag_bloat(self):
+        spec = {
+            "product": "Dogflooded",
+            "duration_s": 35.0,
+            "beats": [
+                {"t": 17.5, "camera": "flat", "subtitle": "Check out our new update today for developers everywhere"},
+                {"t": 17.5, "camera": "flat", "subtitle": "Use Dogflooded and Catflooded together right now"},
+            ],
+            "caption": "New update " + " ".join(f"#tag{i}" for i in range(12)),
+        }
+        rep = reel_optimizer.score_reel_spec(spec)
+        self.assertLess(rep["score"], 40)
+        cats = {c["category"]: c["status"] for c in rep["checks"]}
+        self.assertEqual(cats["Single-Product Focus"], "FAIL")
+        self.assertEqual(cats["Runtime Sweet Spot"], "FAIL")
+
+    def test_cli_reel_strict(self):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "reel.json"
+            p.write_text(
+                json.dumps(
+                    {
+                        "product": "Catflooded",
+                        "duration_s": 16.8,
+                        "beats": [
+                            {"t": 2.4, "camera": "wide", "hud": "25/100 STALLED | 0 STARS", "subtitle": "6 months coding and STILL 0 GitHub stars?!"},
+                            {"t": 2.4, "camera": "dev_closeup", "hud": "25/100 STALLED | 0 STARS", "subtitle": "No proof above the fold. AI slop README."},
+                            {"t": 2.4, "camera": "bot_closeup", "hud": "25/100 STALLED | 0 STARS", "subtitle": "Developers bounce in 4 seconds flat."},
+                            {"t": 2.4, "camera": "terminal", "hud": "100/100 LAUNCH READY", "subtitle": "Run uvx catflooded audit . in 4ms"},
+                            {"t": 2.4, "camera": "bot_closeup", "hud": "100/100 LAUNCH READY", "subtitle": "25/100 -> 100/100 + Live HN Trend Radar!"},
+                            {"t": 2.4, "camera": "dev_closeup", "hud": "100/100 LAUNCH READY", "subtitle": "Anti-slop linter + 12-channel UTM launch kit."},
+                            {"t": 2.4, "camera": "wide", "hud": "100/100 LAUNCH READY", "subtitle": "Send this to a dev launching a repo!"},
+                        ],
+                        "caption": (
+                            "25/100 -> 100/100 launch readiness in 4ms (`uvx catflooded audit .`).\n"
+                            "Free MIT CLI + AI skill with zero API keys. Send this to a dev shipping solo.\n"
+                            "#github #opensource #indiedev #devtools"
+                        ),
+                    }
+                ),
+                encoding="utf-8",
+            )
+            res = run_cli("reel", str(p), "--strict")
+            self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
+            self.assertIn("100/100", res.stdout)
 
 
 class TestTrendRadar(unittest.TestCase):

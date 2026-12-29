@@ -13,9 +13,10 @@ import sys
 from pathlib import Path
 
 NUMBER_RE = re.compile(
-    r"\b\d+(?:\.\d+)?\s*(?:%|\+|(?:x|ms|s|sec|min|hr|days?|weeks?|k|m|lines|stars|users|badges|gifs|dependency|dependencies)\b)",
+    r"(?:-\d+(?:\.\d+)?%|\b\d+/\d+\b|\$\d+|\b\d+(?:\.\d+)?\s*(?:%|\+|(?:x|ms|s|sec|min|hr|days?|weeks?|k|m|tok|tokens|apps|langs|lines|stars|users|badges|gifs|dependency|dependencies)\b))",
     re.IGNORECASE,
 )
+HASHTAG_RE = re.compile(r"(?:^|\s)#[A-Za-z0-9_]+")
 CONTRARIAN_RE = re.compile(r"\b(stop|don't|never|wrong|myth|killed|replaced|ditching|instead of|without|actually)\b", re.IGNORECASE)
 CURIOSITY_RE = re.compile(r"\b(here'?s why|here'?s how|the secret|nobody talks about|what happened|turns out|surprising|mistake)\b", re.IGNORECASE)
 STORY_RE = re.compile(r"\b(i built|we built|i spent|we spent|after \d+|last week|today i|my first)\b", re.IGNORECASE)
@@ -87,6 +88,9 @@ def deconstruct_post(text):
         missing.append("End with 1 low-friction CTA (e.g., 'Save for launch day' or 'Free MIT repo in bio').")
     if avg_sentence_words > 22:
         missing.append(f"Tighten pacing (avg {avg_sentence_words} words/sentence -> aim for <=15 words/sentence).")
+    hashtags = HASHTAG_RE.findall(text)
+    if len(hashtags) > 6:
+        missing.append(f"Trim hashtag bloat ({len(hashtags)} hashtags -> use 3-5 niche hashtags for cleaner reach).")
 
     blueprint = {
         "hook_formula": " + ".join(hook_types),

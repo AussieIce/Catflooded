@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 450" width="820" height="450" role="img" aria-label="Catflooded v1.0.2 Terminal Demo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 450" width="820" height="450" role="img" aria-label="Catflooded v1.0.3 Terminal Demo">
   <defs>
     <style>
       .bg { fill: #0d1117; }
@@ -36,7 +36,7 @@
   <circle cx="20" cy="18" r="5.5" fill="#ff5f56"/>
   <circle cx="38" cy="18" r="5.5" fill="#ffbd2e"/>
   <circle cx="56" cy="18" r="5.5" fill="#27c93f"/>
-  <text x="410" y="22" text-anchor="middle" class="title">catflooded v1.0.2 — 100-point repo auditor, live trend radar &amp; anti-slop launch engine</text>
+  <text x="410" y="22" text-anchor="middle" class="title">catflooded v1.0.3 — 100-point repo auditor, viral reel scorer &amp; anti-slop launch engine</text>
 
   <!-- Step 1: 100-Point GitHub Repo Audit -->
   <g class="line l1">
@@ -70,7 +70,7 @@
   </g>
   <g class="line l10">
     <text x="20" y="290" class="mono cyan">Slop scan: 0 banned AI hype verbs · 0 unbacked superlatives · 1.85 ms</text>
-    <text x="20" y="308" class="mono green">✓ 100.0% precision &amp; 100.0% recall (n=20 benchmark) · 24/24 tests PASS</text>
+    <text x="20" y="308" class="mono green">✓ 100.0% precision &amp; 100.0% recall (n=20 benchmark) · 27/27 tests PASS</text>
   </g>
 
   <!-- Step 5: 1-Command Launch Kit -->

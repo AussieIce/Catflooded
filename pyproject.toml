@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "catflooded"
-version = "1.0.2"
+version = "1.0.3"
 description = "Zero-dependency growth marketing engine, live Trend Radar, Viral Post Deconstructor, 100-point GitHub Repo Auditor, and Anti-Slop Copy Linter."
 readme = "README.md"
 license = { file = "LICENSE" }
