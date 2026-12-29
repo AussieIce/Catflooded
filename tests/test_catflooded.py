@@ -98,14 +98,15 @@ class TestReelOptimizer(unittest.TestCase):
     def test_viral_3d_dialogue_reel_scores_100(self):
         spec = {
             "product": "Dogflooded",
+            "archetype": "myth_bust",
             "duration_s": 17.5,
             "beats": [
-                {"t": 2.4, "camera": "wide", "hud": "5x BURN | 14,500 TOK", "subtitle": "14,500 tokens just to edit ONE line?!"},
-                {"t": 2.5, "camera": "dev_closeup", "hud": "5x BURN | 14,500 TOK", "subtitle": "Every tool turn re-sends my whole chat!"},
-                {"t": 2.5, "camera": "bot_closeup", "hud": "5x BURN | 14,500 TOK", "subtitle": "Plus raw Blender logs flooded 16,000 tokens."},
-                {"t": 2.6, "camera": "terminal", "hud": "-98% FIXED | 305 TOK", "subtitle": "1 command fixes it: uvx dogflooded"},
-                {"t": 2.5, "camera": "bot_closeup", "hud": "-98% FIXED | 305 TOK", "subtitle": "AST slice + sub patch -> 305 tokens!"},
-                {"t": 2.5, "camera": "dev_closeup", "hud": "-98% FIXED | 305 TOK", "subtitle": "18 app filters. Zero dependencies. 100% local."},
+                {"t": 2.4, "camera": "wide", "hud": "CONTEXT ROT | 14,500 TOK", "subtitle": "Why pasting MORE code makes your AI DUMBER"},
+                {"t": 2.5, "camera": "dev_closeup", "hud": "CONTEXT ROT | 14,500 TOK", "subtitle": "Every tool turn re-sends 14,500 tokens!"},
+                {"t": 2.5, "camera": "bot_closeup", "hud": "CONTEXT ROT | 14,500 TOK", "subtitle": "My brain overloaded and hallucinated line 404!"},
+                {"t": 2.5, "camera": "wide", "hud": "AST SLICE | 305 TOK", "subtitle": "Feed ONLY the exact AST function instead."},
+                {"t": 2.6, "camera": "terminal", "hud": "-98% FIXED | 305 TOK", "subtitle": "1 command slices it: uvx dogflooded"},
+                {"t": 2.5, "camera": "dev_closeup", "hud": "-98% FIXED | 305 TOK", "subtitle": "14,500 -> 305 tokens across 20 apps!"},
                 {"t": 2.5, "camera": "wide", "hud": "-98% FIXED | 305 TOK", "subtitle": "Send this to a dev hitting 429 limits!"},
             ],
             "caption": (
@@ -118,6 +119,41 @@ class TestReelOptimizer(unittest.TestCase):
         rep = reel_optimizer.score_reel_spec(spec)
         self.assertEqual(rep["score"], 100, f"Expected 100, got: {rep}")
         self.assertEqual(rep["verdict"], "VIRAL READY")
+
+    def test_penalizes_early_ad_pitch_and_repeated_archetype(self):
+        base = {
+            "product": "Dogflooded",
+            "archetype": "skit_betrayal",
+            "duration_s": 16.8,
+            "beats": [
+                {"t": 2.4, "camera": "wide", "hud": "FAIL", "subtitle": "POV: Your AI said EXIT ZERO on red tests"},
+                {"t": 2.4, "camera": "dev_closeup", "hud": "FAIL", "subtitle": "Run uvx dogflooded right now in beat 2!"},
+                {"t": 2.4, "camera": "bot_closeup", "hud": "FAIL", "subtitle": "Too early ad pitch triggers swipe."},
+                {"t": 2.4, "camera": "terminal", "hud": "OK", "subtitle": "100 -> 10 tokens fixed."},
+                {"t": 2.4, "camera": "dev_closeup", "hud": "OK", "subtitle": "Works locally."},
+                {"t": 2.4, "camera": "bot_closeup", "hud": "OK", "subtitle": "Zero deps."},
+                {"t": 2.4, "camera": "wide", "hud": "OK", "subtitle": "Send this to a dev!"},
+            ],
+            "caption": "Clean test post in 4ms. Send this to a dev.\n#github #opensource #devtools",
+        }
+        rep_early = reel_optimizer.score_reel_spec(base)
+        cats = {c["category"]: c["status"] for c in rep_early["checks"]}
+        self.assertEqual(cats["Anti-Ad-Fatigue & Climax"], "FAIL")
+
+        # Fix early pitch, then verify back-to-back same archetype also gets caught
+        base["beats"][1]["subtitle"] = "Because tail -5 swallowed the crash!"
+        rep_clean = reel_optimizer.score_reel_spec(base)
+        self.assertEqual(rep_clean["score"], 100)
+        rep_dup = reel_optimizer.score_reel_spec(base, prev_spec=base)
+        cats_dup = {c["category"]: c["status"] for c in rep_dup["checks"]}
+        self.assertEqual(cats_dup["Anti-Ad-Fatigue & Climax"], "FAIL")
+
+    def test_ideate_reel_angles_offline(self):
+        plan = reel_optimizer.ideate_reel_angles("Catflooded", topic="github repos", offline=True)
+        self.assertEqual(len(plan["angles"]), 4)
+        archetypes = {a["archetype"] for a in plan["angles"]}
+        self.assertIn("roast_teardown", archetypes)
+        self.assertIn("skit_betrayal", archetypes)
 
     def test_penalizes_long_mixed_product_slideshow_with_hashtag_bloat(self):
         spec = {
@@ -142,14 +178,15 @@ class TestReelOptimizer(unittest.TestCase):
                 json.dumps(
                     {
                         "product": "Catflooded",
+                        "archetype": "roast_teardown",
                         "duration_s": 16.8,
                         "beats": [
-                            {"t": 2.4, "camera": "wide", "hud": "25/100 STALLED | 0 STARS", "subtitle": "6 months coding and STILL 0 GitHub stars?!"},
-                            {"t": 2.4, "camera": "dev_closeup", "hud": "25/100 STALLED | 0 STARS", "subtitle": "No proof above the fold. AI slop README."},
-                            {"t": 2.4, "camera": "bot_closeup", "hud": "25/100 STALLED | 0 STARS", "subtitle": "Developers bounce in 4 seconds flat."},
+                            {"t": 2.4, "camera": "wide", "hud": "25/100 ROAST | 0 STARS", "subtitle": "Roasting why 99% of repos die at 3 stars"},
+                            {"t": 2.4, "camera": "dev_closeup", "hud": "25/100 ROAST | 0 STARS", "subtitle": "14 badges, 0 screenshots, AI slop README!"},
+                            {"t": 2.4, "camera": "bot_closeup", "hud": "25/100 ROAST | 0 STARS", "subtitle": "Developers bounce in 4 seconds flat."},
+                            {"t": 2.4, "camera": "wide", "hud": "100/100 LAUNCH READY", "subtitle": "Audit every conversion leak before launch."},
                             {"t": 2.4, "camera": "terminal", "hud": "100/100 LAUNCH READY", "subtitle": "Run uvx catflooded audit . in 4ms"},
-                            {"t": 2.4, "camera": "bot_closeup", "hud": "100/100 LAUNCH READY", "subtitle": "25/100 -> 100/100 + Live HN Trend Radar!"},
-                            {"t": 2.4, "camera": "dev_closeup", "hud": "100/100 LAUNCH READY", "subtitle": "Anti-slop linter + 12-channel UTM launch kit."},
+                            {"t": 2.4, "camera": "dev_closeup", "hud": "100/100 LAUNCH READY", "subtitle": "25/100 -> 100/100 + Live HN Trend Radar!"},
                             {"t": 2.4, "camera": "wide", "hud": "100/100 LAUNCH READY", "subtitle": "Send this to a dev launching a repo!"},
                         ],
                         "caption": (
