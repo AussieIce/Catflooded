@@ -16,7 +16,9 @@ import sys
 from . import (
     __version__,
     audit_repo_marketing,
+    distribute,
     launch_kit,
+    pulse,
     reel_optimizer,
     slop_check,
     trend_radar,
@@ -25,10 +27,12 @@ from . import (
 )
 
 COMMANDS = {
+    "pulse": (pulse.main, "Pull real GitHub, PyPI & social traction telemetry (kills vanity scores)"),
+    "distribute": (distribute.main, "Find live awesome-lists, high-intent dev threads & zero-slop outreach drafts"),
     "audit": (audit_repo_marketing.main, "100-point GitHub repo marketing readiness audit"),
     "trends": (trend_radar.main, "Fetch live trending posts & viral hook patterns (HN, GitHub, Reddit, Dev.to)"),
     "deconstruct": (viral_deconstructor.main, "Reverse-engineer why a post goes viral + generate reusable blueprint"),
-    "reel": (reel_optimizer.main, "100-point short-form Reel virality scorer & single-product retention check"),
+    "reel": (reel_optimizer.main, "Reel script hygiene & real post-publish performance / cadence grader"),
     "slop": (slop_check.main, "Lint README, landing page, or social copy for AI slop & hype"),
     "utm": (utm_builder.main, "Generate consistent UTM tracking links across all channels"),
     "launch-kit": (launch_kit.main, "Generate a 1-command audit + trends + UTM Markdown launch brief"),

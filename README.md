@@ -2,11 +2,11 @@
   <br />
   <img src="https://raw.githubusercontent.com/AussieIce/Catflooded/main/assets/logo.png" width="128" height="128" alt="Catflooded 8-bit pixel-art cat logo" />
   <h1>Catflooded</h1>
-  <p><strong>Zero-dependency growth marketing engine, live Trend Radar, Viral Post Deconstructor, 100-point GitHub Repo Auditor, and Anti-Slop Copy Linter — built as both a standalone Python CLI and a drop-in AI agent skill.</strong></p>
+  <p><strong>Zero-dependency growth operator &amp; MCP server — real GitHub/PyPI/social traction telemetry (<code>pulse</code>), active developer distribution radar (<code>distribute</code>), Built-with-Dogflooded flywheel, 100-point Repo Auditor, and Anti-Slop Copy Linter.</strong></p>
   <p>Works with Claude Code · Claude Desktop · Cursor · Windsurf · OpenAI Codex · Gemini CLI · Antigravity · VS Code Copilot · Cline · Roo Code · Zed · OpenCode (Grok / DeepSeek / Local)</p>
-  <p>Pairs with <a href="https://github.com/AussieIce/Dogflooded"><strong>Dogflooded</strong></a> — zero-dependency local MCP server that cuts AI coding tokens up to 99% across 25+ languages</p>
+  <p>Built to make projects created with <a href="https://github.com/AussieIce/Dogflooded"><strong>Dogflooded</strong></a> get real developer traction — and drive organic discovery back to Dogflooded</p>
   <p>
-    <a href="https://pypi.org/project/catflooded/"><img src="https://img.shields.io/badge/PyPI-v1.0.4-0a84ff?style=flat-square" alt="PyPI v1.0.4" /></a>
+    <a href="https://pypi.org/project/catflooded/"><img src="https://img.shields.io/badge/PyPI-v1.1.0-0a84ff?style=flat-square" alt="PyPI v1.1.0" /></a>
     <a href="https://github.com/AussieIce/Catflooded/actions/workflows/test.yml"><img src="https://img.shields.io/github/actions/workflow/status/AussieIce/Catflooded/test.yml?style=flat-square&label=tests" alt="Tests" /></a>
     <a href="https://github.com/AussieIce/Catflooded/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-34c759?style=flat-square" alt="License: MIT" /></a>
     <a href="#requirements"><img src="https://img.shields.io/badge/python-3.8%2B%20stdlib%20only-1c1c1e?style=flat-square" alt="Python 3.8+ stdlib only" /></a>
@@ -37,11 +37,12 @@
 
 Most good GitHub repos, indie tools, and products stall at 12 stars or 0 clicks for three measurable reasons: **leaky conversion surfaces** (no visual proof or 60-second quickstart above the fold), **AI marketing slop** (generic buzzwords that get downvoted on HN and Reddit), and **blind launching** (posting once without checking live trends or tracking which channel converts).
 
+- **Real Traction Telemetry (`catflooded pulse`)** — Pulls verifiable GitHub stars, 14-day unique visitors, external referrers, PyPI downloads (with explicit bot/mirror noise warnings), and social post cadence/engagement logs. Detects burst-post throttling (`<18h` apart), zero external referrers, and 100-view test-bucket stalls instead of handing out fake 90/100 grades.
+- **Active Developer Distribution Radar (`catflooded distribute`)** — Scans GitHub for active `awesome-*` lists (with direct PR URLs + ready 1-line entries) and live Hacker News / Dev.to threads where developers are discussing your exact pain point, then generates zero-slop Show HN, Reddit, and value-first reply drafts. Pass `--dogflooded-flywheel` to attach a clean Built-with-Dogflooded attribution note.
+- **Native Zero-Dependency MCP Server (`catflooded-mcp`)** — Exposes `cat_pulse`, `cat_distribute`, `cat_audit`, `cat_slop`, and `cat_reel` over stdio JSON-RPC 2.0 so Antigravity, Claude Code, Cursor, and Codex can run real growth checks automatically.
 - **100-Point GitHub Repo Auditor (`catflooded audit`)** — Deterministic `<4 ms` inspection of any local repository's above-the-fold clarity, proof visuals, 60-second quickstart, comparison tables, broken relative links, badge hygiene, trust files (`LICENSE`, `CONTRIBUTING.md`, CI, issue templates), and package manifest metadata (`pyproject.toml`, `package.json`, `Cargo.toml`).
-- **Live Trend Radar (`catflooded trends`)** — Pulls real-time surging discussions and 14-day GitHub breakout repositories across **Hacker News, GitHub, Reddit, and Dev.to** with zero API keys, and classifies which viral hook patterns are winning today.
-- **Viral Post Deconstructor & Anti-Ad-Fatigue Reel Engine (`catflooded deconstruct` / `catflooded reel`)** — Reverse-engineers winning posts in `<0.1 ms`, synthesizes live trend-backed Reel angles (`catflooded reel --ideate`), and scores short-form Reels/Shorts out of **100 points** across 0–2s hook shock, 13–22.5s replay runtime, 3D camera cut velocity, `<=11`-word subtitles, delayed non-commercial climax (blocks early CLI ad-pitches & back-to-back archetype fatigue), single-product focus, and 3–6 hashtag hygiene.
+- **Live Trend Radar & Reality-Grounded Reel Grader (`catflooded trends` / `catflooded reel`)** — Pulls live HN/GitHub/Reddit/Dev.to trends, grades real post-publish Reel views/engagement (`--actual-views`), and enforces non-ad script hygiene + 1-Reel/day cadence rules.
 - **CI-Ready Anti-Slop Copy Linter (`catflooded slop --strict`)** — Catches banned AI hype verbs, unbacked superlatives, cliché openers, emoji spam, wall-of-text paragraphs, and missing quantitative proof (**`100.0%` precision and `100.0%` recall** on the 20-sample labeled benchmark corpus).
-- **1-Command Launch Kit & UTM Pack (`catflooded launch-kit` / `catflooded utm`)** — Combines repo audit + live trend snapshot + consistent UTM links across **Show HN, Reddit, X, LinkedIn, Product Hunt, Dev.to, Discord, Newsletter, YouTube, Instagram Bio/Story, and GitHub README** in one command.
 
 ---
 

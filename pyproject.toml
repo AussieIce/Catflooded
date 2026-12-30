@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "catflooded"
-version = "1.0.4"
-description = "Zero-dependency growth marketing engine, live Trend Radar, Viral Post Deconstructor, 100-point GitHub Repo Auditor, and Anti-Slop Copy Linter."
+version = "1.1.0"
+description = "Zero-dependency growth operator & MCP server: real GitHub/PyPI/social traction telemetry, live developer distribution radar (awesome-lists + HN/Dev.to threads), Built-with-Dogflooded flywheel, and anti-slop linter."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.8"
@@ -45,6 +45,7 @@ Issues = "https://github.com/AussieIce/Catflooded/issues"
 [project.scripts]
 catflooded = "catflooded.cli:main"
 catflooded-cli = "catflooded.cli:main"
+catflooded-mcp = "catflooded.mcp_server:main"
 
 [tool.setuptools]
 packages = ["catflooded"]

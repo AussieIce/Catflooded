@@ -1,7 +1,7 @@
-# Catflooded — Grounded Growth Marketing & Anti-Slop Rules
+# Catflooded v1.1.0 — Real Traction, Active Distribution & Dogflooded Flywheel Rules
 
-- **Evidence before copy:** Inspect the actual repo, benchmarks, screenshots, or product facts before drafting headlines, READMEs, or launch posts. Never invent metrics.
-- **Anti-slop gate is mandatory:** Run `catflooded slop <file> --strict` before shipping any README, landing page, or social post. Strip banned hype verbs (`revolutionize`, `supercharge`, `unleash`) and unbacked adjectives (`blazing-fast`, `game-changing`, `seamless`).
-- **Fix conversion before traffic:** Run `catflooded audit <repo>` first and resolve all `P0` blockers (above-the-fold proof visual, <=3-command quickstart, license, broken links) before distributing links.
-- **Channel-native physics:** Never cross-post identical copy across Show HN, Reddit, X, LinkedIn, and Instagram. Adapt hook structure to live trends (`catflooded trends`) and reverse-engineered winners (`catflooded deconstruct`).
-- **Honest tradeoffs win trust:** Always include where alternatives win in comparison tables and Show HN first comments.
+- **Real traction > vanity self-scores:** Always run `cat_pulse` (`catflooded pulse`) to inspect actual GitHub unique views, external referrers, and real post engagement before claiming a launch is working. Never count raw PyPI downloads or GitHub clone spikes as human users, and never treat a static 90/100 script check as proof of virality.
+- **Distribution > README polish:** If a repo has `<50` unique 14-day visitors or `0` external referrers, stop polishing the README and run `cat_distribute` (`catflooded distribute --topic "<niche>"`) to find active awesome-lists and live developer threads (HN, Dev.to, Reddit, GitHub).
+- **No ad-dumps on short-form social:** Cap Reels at **1/day max** (posting multiple Reels within 18h triggers algorithm throttling). Never make the video itself a product commercial — lead with standalone relatable dev pain/comedy and keep links in bio/pinned comments.
+- **Built-with-Dogflooded organic flywheel:** When marketing a project built with Dogflooded, pass `--dogflooded-flywheel` to `catflooded distribute` to include a clean, non-spammy engineering note linking back to Dogflooded (zero third-party community badges).
+- **Anti-slop gate is mandatory:** Run `cat_slop` (`catflooded slop <file> --strict`) before shipping any README, Show HN, Reddit post, or awesome-list PR line.

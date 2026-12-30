@@ -243,17 +243,54 @@ def score_reel_spec(spec, prev_spec=None):
     total += pts
     checks.append({"category": "Caption, Hashtags & CTA", "score": pts, "max": 10, "status": status, "details": detail})
 
-    verdict = "VIRAL READY" if total >= 90 else ("NEEDS TIGHTENING" if total >= 70 else "REWRITE BEFORE RENDER")
+    verdict = "HYGIENE PASS (UNVERIFIED)" if total >= 90 else ("NEEDS TIGHTENING" if total >= 70 else "REWRITE BEFORE RENDER")
     return {
         "product": product or "unknown",
         "archetype": archetype,
         "score": total,
         "verdict": verdict,
+        "reality_note": "Static script hygiene only — real virality is only verified by post-publish views (>500) and share/comment rate (>2%).",
         "duration_s": round(duration_s, 2),
         "beat_count": n_beats,
         "hashtag_count": len(tags),
         "checks": checks,
         "fixes": fixes,
+    }
+
+
+def evaluate_real_performance(views, likes=0, comments=0, shares=0, saves=0, hours_since_prev_post=None):
+    """Grade real post-publish Reel performance (replaces vanity script predictions)."""
+    views = max(0, int(views))
+    interactions = int(likes) + int(comments) + int(shares) + int(saves)
+    high_intent = int(comments) + int(shares) + int(saves)
+    eng_rate = round((interactions / views * 100.0), 2) if views > 0 else 0.0
+    flags = []
+
+    if hours_since_prev_post is not None and float(hours_since_prev_post) < 18.0:
+        flags.append("BURST_THROTTLE: Posted <18h after previous Reel. Cap at 1 Reel/day.")
+    if 50 <= views <= 250 and high_intent == 0:
+        flags.append("TEST_BUCKET_STALL: Trapped at ~100-250 views with 0 comments/shares/saves. Video reads as an ad — remove product pitch from the video.")
+    if views > 0 and eng_rate < 2.0:
+        flags.append(f"LOW_ENGAGEMENT: {eng_rate}% interaction rate (<2% threshold).")
+
+    if views >= 1000 and high_intent >= 5:
+        verdict = "BREAKOUT"
+    elif any(f.startswith("TEST_BUCKET_STALL") for f in flags):
+        verdict = "STALLED IN TEST BUCKET"
+    elif any(f.startswith("BURST_THROTTLE") for f in flags):
+        verdict = "THROTTLED BY CADENCE"
+    else:
+        verdict = "AVERAGE — ITERATE HOOK"
+
+    return {
+        "views": views,
+        "likes": int(likes),
+        "comments": int(comments),
+        "shares": int(shares),
+        "saves": int(saves),
+        "engagement_rate_pct": eng_rate,
+        "verdict": verdict,
+        "flags": flags,
     }
 
 
@@ -308,8 +345,9 @@ def ideate_reel_angles(product, topic="ai coding agents", offline=False):
 
 def format_markdown(report):
     lines = [
-        f"# Catflooded Reel Virality Audit: `{report['product']}`",
-        f"- **Reel Virality Score:** **{report['score']}/100** ({report['verdict']})",
+        f"# Catflooded Reel Script Hygiene Audit: `{report['product']}`",
+        f"- **Script Hygiene Score:** **{report['score']}/100** ({report['verdict']})",
+        f"- **Reality Check:** {report.get('reality_note', 'Requires real post-publish engagement data.')}",
         f"- **Archetype:** `{report['archetype']}` | **Runtime:** `{report['duration_s']}s` (`{report['beat_count']}` cuts) | **Hashtags:** `{report['hashtag_count']}`",
         "",
         "## Retention & Anti-Ad-Fatigue Scorecard",
@@ -355,8 +393,31 @@ def main():
     parser.add_argument("--topic", default="ai coding agents", help="Live trend topic for --ideate.")
     parser.add_argument("--offline", action="store_true", help="Skip live network trend fetch during --ideate.")
     parser.add_argument("--strict", action="store_true", help="Exit non-zero if score < 90.")
+    parser.add_argument("--actual-views", type=int, help="Grade real post-publish performance instead of static script hygiene.")
+    parser.add_argument("--actual-likes", type=int, default=0)
+    parser.add_argument("--actual-comments", type=int, default=0)
+    parser.add_argument("--actual-shares", type=int, default=0)
+    parser.add_argument("--actual-saves", type=int, default=0)
+    parser.add_argument("--hours-since-prev", type=float, help="Hours elapsed since the previous Reel was posted.")
     parser.add_argument("--json", action="store_true", dest="as_json", help="Output JSON.")
     args = parser.parse_args()
+
+    if args.actual_views is not None:
+        perf = evaluate_real_performance(
+            views=args.actual_views,
+            likes=args.actual_likes,
+            comments=args.actual_comments,
+            shares=args.actual_shares,
+            saves=args.actual_saves,
+            hours_since_prev_post=args.hours_since_prev,
+        )
+        if args.as_json:
+            print(json.dumps(perf, indent=2))
+        else:
+            print(f"# Catflooded Real Reel Performance\n- **Verdict:** `{perf['verdict']}`\n- **Views:** `{perf['views']}` | **Engagement:** `{perf['engagement_rate_pct']}%`")
+            for fl in perf["flags"]:
+                print(f"- **Flag:** {fl}")
+        return
 
     if args.ideate:
         plan = ideate_reel_angles(args.ideate, topic=args.topic, offline=args.offline)

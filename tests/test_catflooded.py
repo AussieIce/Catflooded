@@ -13,7 +13,10 @@ if str(REPO_ROOT) not in sys.path:
 from catflooded import (
     __version__,
     audit_repo_marketing,
+    distribute,
     launch_kit,
+    mcp_server,
+    pulse,
     reel_optimizer,
     slop_check,
     trend_radar,
@@ -118,7 +121,8 @@ class TestReelOptimizer(unittest.TestCase):
         }
         rep = reel_optimizer.score_reel_spec(spec)
         self.assertEqual(rep["score"], 100, f"Expected 100, got: {rep}")
-        self.assertEqual(rep["verdict"], "VIRAL READY")
+        self.assertEqual(rep["verdict"], "HYGIENE PASS (UNVERIFIED)")
+        self.assertIn("reality_note", rep)
 
     def test_penalizes_early_ad_pitch_and_repeated_archetype(self):
         base = {
@@ -361,6 +365,101 @@ class TestCLIEndToEnd(unittest.TestCase):
         data = json.loads(res.stdout)
         self.assertEqual(data["slop_classifier"]["precision_pct"], 100.0)
         self.assertEqual(data["slop_classifier"]["recall_pct"], 100.0)
+
+
+class TestPulseTelemetry(unittest.TestCase):
+    def test_diagnoses_zero_referrers_burst_throttle_and_test_bucket_stall(self):
+        gh = {
+            "repo": "AussieIce/Catflooded",
+            "available": True,
+            "stars": 1,
+            "forks": 1,
+            "views_14d": 37,
+            "unique_views_14d": 27,
+            "latest_day_views": 0,
+            "clones_14d": 217,
+            "unique_clones_14d": 93,
+            "referrers": [{"referrer": "github.com", "count": 3, "uniques": 1}],
+        }
+        pypi = {"package": "catflooded", "available": True, "last_day": 169, "last_week": 388, "last_month": 388}
+        social = pulse.analyze_social_log([
+            {"id": "r14", "views": 120, "likes": 0, "comments": 0, "shares": 0, "posted_at": "2026-12-30T08:00:00Z"},
+            {"id": "r15", "views": 119, "likes": 1, "comments": 0, "shares": 0, "posted_at": "2026-12-30T08:15:00Z"},
+            {"id": "r16", "views": 120, "likes": 1, "comments": 0, "shares": 0, "posted_at": "2026-12-30T08:30:00Z"},
+        ])
+        diag = pulse.diagnose_funnel(gh, pypi, social)
+        codes = {f["code"] for f in diag["findings"]}
+        self.assertEqual(diag["verdict"], "DISTRIBUTION BLOCKED")
+        self.assertIn("LOW_HUMAN_TRAFFIC", codes)
+        self.assertIn("ZERO_EXTERNAL_REFERRERS", codes)
+        self.assertIn("CLONE_BOT_NOISE", codes)
+        self.assertIn("PYPI_MIRROR_NOISE", codes)
+        self.assertIn("BURST_POST_THROTTLE", codes)
+        self.assertIn("TEST_BUCKET_STALL", codes)
+
+    def test_cli_pulse_offline_json(self):
+        res = run_cli("pulse", ".", "--offline", "--json")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        data = json.loads(res.stdout)
+        self.assertIn("diagnosis", data)
+
+
+class TestDistributeEngine(unittest.TestCase):
+    def test_distribute_offline_with_dogflooded_flywheel_and_zero_slop(self):
+        plan = distribute.run_distribute(
+            repo_path=str(REPO_ROOT),
+            topic="mcp server",
+            dogflooded_flywheel=True,
+            offline=True,
+        )
+        self.assertTrue(plan["awesome_lists"])
+        self.assertTrue(plan["high_intent_threads"])
+        self.assertIn("dogflooded_readme_footer", plan["drafts"])
+        self.assertIn("Dogflooded", plan["drafts"]["show_hn"])
+        for name, chk in plan["slop_check"].items():
+            self.assertEqual(chk["critical_flags"], 0, f"Slop detected in draft {name}: {chk}")
+
+    def test_cli_distribute_offline(self):
+        res = run_cli("distribute", ".", "--topic", "ai coding", "--dogflooded-flywheel", "--offline")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        self.assertIn("Catflooded Distribution Plan", res.stdout)
+        self.assertIn("Dogflooded", res.stdout)
+
+
+class TestReelRealPerformance(unittest.TestCase):
+    def test_detects_test_bucket_stall_and_burst_throttle(self):
+        perf = reel_optimizer.evaluate_real_performance(
+            views=118, likes=1, comments=0, shares=0, saves=0, hours_since_prev_post=0.5
+        )
+        self.assertEqual(perf["verdict"], "STALLED IN TEST BUCKET")
+        joined = " ".join(perf["flags"])
+        self.assertIn("BURST_THROTTLE", joined)
+        self.assertIn("TEST_BUCKET_STALL", joined)
+
+    def test_cli_reel_actual_views(self):
+        res = run_cli("reel", "--actual-views", "1500", "--actual-likes", "80", "--actual-comments", "12", "--actual-shares", "25", "--json")
+        self.assertEqual(res.returncode, 0, res.stderr)
+        data = json.loads(res.stdout)
+        self.assertEqual(data["verdict"], "BREAKOUT")
+
+
+class TestMCPServer(unittest.TestCase):
+    def test_initialize_list_and_call_tools(self):
+        init = mcp_server.handle_request({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+        self.assertEqual(init["result"]["serverInfo"]["name"], "catflooded")
+
+        listed = mcp_server.handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+        names = {t["name"] for t in listed["result"]["tools"]}
+        self.assertEqual(names, {"cat_pulse", "cat_distribute", "cat_audit", "cat_slop", "cat_reel"})
+
+        call = mcp_server.handle_request({
+            "jsonrpc": "2.0",
+            "id": 3,
+            "method": "tools/call",
+            "params": {"name": "cat_distribute", "arguments": {"path": str(REPO_ROOT), "topic": "mcp", "dogflooded_flywheel": True, "offline": True}},
+        })
+        self.assertFalse(call["result"].get("isError"))
+        self.assertIn("Catflooded Distribution Plan", call["result"]["content"][0]["text"])
 
 
 if __name__ == "__main__":
